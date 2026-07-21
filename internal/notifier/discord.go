@@ -36,11 +36,15 @@ type DiscordWebhookPayload struct {
 }
 
 type Notifier struct {
-	webhookURL string
+	webhookURL  string
+	userMention string
 }
 
-func NewNotifier(webhookURL string) *Notifier {
-	return &Notifier{webhookURL: webhookURL}
+func NewNotifier(webhookURL, userMention string) *Notifier {
+	return &Notifier{
+		webhookURL:  webhookURL,
+		userMention: userMention,
+	}
 }
 
 // SendNewProductNotification sends a Discord rich embed notification for a new search result.
@@ -67,7 +71,8 @@ func (n *Notifier) SendNewProductNotification(p amazon.Product) error {
 	}
 
 	payload := DiscordWebhookPayload{
-		Embeds: []DiscordEmbed{embed},
+		Content: n.userMention,
+		Embeds:  []DiscordEmbed{embed},
 	}
 
 	return n.sendPayload(payload)
@@ -108,7 +113,8 @@ func (n *Notifier) SendAvailabilityNotification(p amazon.Product) error {
 	}
 
 	payload := DiscordWebhookPayload{
-		Embeds: []DiscordEmbed{embed},
+		Content: n.userMention,
+		Embeds:  []DiscordEmbed{embed},
 	}
 
 	return n.sendPayload(payload)

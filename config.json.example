@@ -2,6 +2,9 @@
   "search_interval_minutes": 15,
   "monitor_interval_minutes": 5,
   "discord_webhook_url": "https://discord.com/api/webhooks/your_webhook_id/your_webhook_token",
+  "discord_user_mention": "@gokuruto",
+  "enable_search": true,
+  "enable_monitor": true,
   "domains": [
     "pl",
     "de"

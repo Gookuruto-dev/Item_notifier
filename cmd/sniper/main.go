@@ -61,7 +61,13 @@ func runSearchLoop(cfgManager *config.Manager, store *storage.Store, client *ama
 			cfg = cfgManager.Get()
 		}
 
-		discNotifier := notifier.NewNotifier(cfg.DiscordWebhookURL)
+		if cfg.EnableSearch == nil || !*cfg.EnableSearch {
+			log.Println("[INFO] Wyszukiwanie nowości wyłączone w konfiguracji. Pomijam cykl.")
+			time.Sleep(time.Duration(cfg.SearchIntervalMinutes) * time.Minute)
+			continue
+		}
+
+		discNotifier := notifier.NewNotifier(cfg.DiscordWebhookURL, cfg.DiscordUserMention)
 		log.Println("[URUCHOMIENIE CYKLU WYSZUKIWANIA] Sprawdzanie nowości na Amazon...")
 
 		for _, domain := range cfg.Domains {
@@ -132,7 +138,13 @@ func runMonitorLoop(cfgManager *config.Manager, store *storage.Store, client *am
 			cfg = cfgManager.Get()
 		}
 
-		discNotifier := notifier.NewNotifier(cfg.DiscordWebhookURL)
+		if cfg.EnableMonitor == nil || !*cfg.EnableMonitor {
+			log.Println("[INFO] Monitorowanie listy wyłączone w konfiguracji. Pomijam cykl.")
+			time.Sleep(time.Duration(cfg.MonitorIntervalMinutes) * time.Minute)
+			continue
+		}
+
+		discNotifier := notifier.NewNotifier(cfg.DiscordWebhookURL, cfg.DiscordUserMention)
 		
 		if len(cfg.MonitoredURLs) > 0 {
 			log.Println("[URUCHOMIENIE CYKLU MONITORINGU] Sprawdzanie dostępności produktów z listy...")

@@ -12,6 +12,9 @@ type Config struct {
 	SearchIntervalMinutes  int      `json:"search_interval_minutes"`
 	MonitorIntervalMinutes int      `json:"monitor_interval_minutes"`
 	DiscordWebhookURL      string   `json:"discord_webhook_url"`
+	DiscordUserMention     string   `json:"discord_user_mention"`
+	EnableSearch           *bool    `json:"enable_search"`
+	EnableMonitor          *bool    `json:"enable_monitor"`
 	Domains                []string `json:"domains"`
 	SearchQueries          []string `json:"search_queries"`
 	MonitoredURLs          []string `json:"monitored_urls"`
@@ -68,6 +71,14 @@ func (m *Manager) Load() (*Config, error) {
 	}
 	if len(cfg.Domains) == 0 {
 		cfg.Domains = []string{"pl"}
+	}
+	// Default enable_search and enable_monitor to true if not explicitly set
+	trueVal := true
+	if cfg.EnableSearch == nil {
+		cfg.EnableSearch = &trueVal
+	}
+	if cfg.EnableMonitor == nil {
+		cfg.EnableMonitor = &trueVal
 	}
 
 	m.config = &cfg
